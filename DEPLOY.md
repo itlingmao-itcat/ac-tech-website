@@ -1,51 +1,21 @@
-# 部署到 GitHub Pages（给别人预览）
+# 部署到 Cloudflare
 
-预览地址（部署成功后）：
+线上地址：https://ac-tech-website.abroad186.workers.dev
 
-**https://itlingmao-itcat.github.io/ac-tech-website/**
+## 自动部署
 
-## 你本机只需做一次（Mac 终端）
+向 `main` 推送代码时，GitHub Actions 的 `deploy-cloudflare.yml` 会构建静态站点并部署到 Cloudflare Worker `ac-tech-website`。无需 GitHub Pages。
 
-1. 确认已登录 GitHub CLI（或已配置 git 凭据）：
+仓库 Actions Secrets：
+
+- `CLOUDFLARE_ACCOUNT_ID`：目标 Cloudflare 账户 ID。
+- `CLOUDFLARE_API_TOKEN`：只针对 `ac-tech-website` Worker 的 Editor API Token。
+
+## 本地构建
 
 ```bash
-gh auth login
+pnpm install --frozen-lockfile
+pnpm exec next build
 ```
 
-2. 用下面整段命令：创建仓库 → 推送 → 打开 Pages 设置提示：
-
-```bash
-# 用最新同步的 zip（路径按你本机实际）
-ZIP="$HOME/Library/Application Support/Cursor/AgentStores/cursor_agent_stores/u417863558/files/ac-tech-website-source.zip"
-WORKDIR="$HOME/Desktop/ac-tech-website-deploy"
-rm -rf "$WORKDIR"
-mkdir -p "$WORKDIR"
-unzip -o "$ZIP" -d "$WORKDIR"
-cd "$WORKDIR/ac-tech-website"
-
-# 若桌面已有改过的目录，也可直接 cd 到那个目录
-
-# 创建公开仓库并推送 main
-gh repo create ac-tech-website --public --source=. --remote=origin --push
-
-# 若仓库已存在：
-# git branch -M main
-# git remote add origin https://github.com/itlingmao-itcat/ac-tech-website.git
-# git push -u origin main
-```
-
-3. 打开仓库设置启用 Pages：
-
-- 打开：https://github.com/itlingmao-itcat/ac-tech-website/settings/pages  
-- **Build and deployment → Source** 选 **GitHub Actions**  
-- 等 Actions 跑完（约 1–3 分钟）
-
-4. 把链接发给别人：
-
-https://itlingmao-itcat.github.io/ac-tech-website/
-
-## 说明
-
-- 站点已配置为 **静态导出**（`output: "export"`），适合 GitHub Pages。  
-- Cloud Agent **没有**你的 GitHub 推送权限，所以创建仓库 / 推送必须在你本机完成。  
-- 更省事的替代：把同一仓库导入 [Vercel](https://vercel.com) 一键部署（也适合 Next.js）。
+构建目录为 `out/`，Wrangler 通过 `wrangler.jsonc` 配置发布静态资源。

@@ -1,6 +1,6 @@
 /**
  * Prefix public asset paths with the GitHub Pages project path.
- * Set NEXT_PUBLIC_BASE_PATH in the build environment (see deploy-pages.yml).
+ * Set NEXT_PUBLIC_BASE_PATH in the build environment (see deploy-cloudflare.yml).
  * Do not pass this through next.config `env` — Turbopack does not inline it.
  */
 export function asset(path: string): string {
