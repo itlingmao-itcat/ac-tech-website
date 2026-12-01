@@ -1,13 +1,8 @@
 import type { NextConfig } from "next";
 
-const repoName =
-  process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "ac-tech-website";
-const isGithubPages = process.env.GITHUB_PAGES === "true";
-// Read the real environment variable. Turbopack (Next 16.1) does not inline
-// next.config `env` into client bundles, so asset() never saw this prefix.
-const basePath =
-  process.env.NEXT_PUBLIC_BASE_PATH ||
-  (isGithubPages ? `/${repoName}` : "");
+// Prefer explicit NEXT_PUBLIC_BASE_PATH. Custom domains use "" (site root).
+// Project pages under github.io/<repo> can set NEXT_PUBLIC_BASE_PATH=/<repo>.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   output: "export",
